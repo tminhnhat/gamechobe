@@ -1,0 +1,9 @@
+{
+  "name": "Bé Học Vui – Trò Chơi Trí Não 4–5 Tuổi",
+  "short_name": "Bé Học Vui",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#e8f6ff",
+  "theme_color": "#5aa9ff"
+}
