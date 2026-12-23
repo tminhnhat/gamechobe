@@ -10,7 +10,7 @@ Web app trò chơi học tập và rèn luyện trí não dành cho bé 4–5 tu
 5. **Xưởng Vẽ & Tô Nét Kỳ Diệu** – Tô theo nét (9 hình, số & chữ), Tô màu tranh chạm không lem (4 tranh) và Bảng vẽ cầu vồng tự do kèm sticker.
 
 ## Bản chạy thử trực tuyến
-- Vercel: https://be-hoc-vui-tminhnhats-projects.vercel.app
+- Vercel: https://be-hoc-vui-lac.vercel.app/
 
 ## Hướng dẫn cài lên iPad
 Mở link bằng **Safari** → bấm nút **Chia sẻ (Share)** → chọn **Thêm vào MH chính (Add to Home Screen)**.
