@@ -407,6 +407,23 @@
     .level-tabs { flex-wrap: wrap; justify-content: flex-end; }
     .level-btn { height: 42px; padding: 0 12px; font-size: 13px; }
     .sub-item-crossed { opacity: 0.32; position: relative; text-decoration: line-through; filter: grayscale(0.7); }
+    .memory-grid.cols-10 { grid-template-columns: repeat(5, minmax(66px, 122px)); grid-template-rows: repeat(4, minmax(64px, 96px)); gap: 7px; }
+    .memory-grid.cols-12 { grid-template-columns: repeat(6, minmax(58px, 108px)); grid-template-rows: repeat(4, minmax(62px, 92px)); gap: 6px; }
+    .memory-grid.cols-10 .mem-emoji, .memory-grid.cols-12 .mem-emoji { font-size: clamp(26px, 3.6vw, 40px); }
+    .memory-grid.cols-10 .mem-label, .memory-grid.cols-12 .mem-label { display: none; }
+    .sound-grid.cols-6 { grid-template-columns: repeat(3, minmax(105px, 195px)); }
+    .mem-meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff8db;
+      border: 2px solid var(--yellow-dark);
+      color: #6b4500;
+      font-size: 13px;
+      font-weight: 900;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
     .add-eq-row {
       display: flex;
       align-items: center;
@@ -1524,7 +1541,7 @@
           <div class="card-emoji-bubble">🐻</div>
           <div class="card-info">
             <h2>Tìm Đôi Bạn Thân</h2>
-            <p>Lật thẻ ghi nhớ • 7 cấp độ (tới 4×4)</p>
+            <p>Lật thẻ ghi nhớ • 11 cấp độ (tới 6×4)</p>
             <div class="card-stars" id="home-memory-stars">⭐ 0 / 9</div>
           </div>
         </button>
@@ -1532,7 +1549,7 @@
           <div class="card-emoji-bubble">🧺</div>
           <div class="card-info">
             <h2>Xếp Đồ Về Đúng Nhà</h2>
-            <p>Phân loại & quy luật • 7 cấp độ</p>
+            <p>Phân loại & quy luật • 11 cấp độ</p>
             <div class="card-stars" id="home-sort-stars">⭐ 0 / 9</div>
           </div>
         </button>
@@ -1540,7 +1557,7 @@
           <div class="card-emoji-bubble">🍎</div>
           <div class="card-info">
             <h2>Đếm Táo Cho Bạn Gấu</h2>
-            <p>Đếm, so sánh, cộng trừ • 7 cấp độ</p>
+            <p>Đếm, cộng trừ & 2 bước • 11 cấp độ</p>
             <div class="card-stars" id="home-count-stars">⭐ 0 / 9</div>
           </div>
         </button>
@@ -1548,7 +1565,7 @@
           <div class="card-emoji-bubble">🔊</div>
           <div class="card-info">
             <h2>Nghe Tiếng Đoán Bạn</h2>
-            <p>Âm thanh & câu đố • 7 cấp độ</p>
+            <p>Âm thanh & câu đố • 11 cấp độ</p>
             <div class="card-stars" id="home-sound-stars">⭐ 0 / 9</div>
           </div>
         </button>
@@ -1578,12 +1595,17 @@
           <button class="level-btn" data-level="5">Cấp 5 (4×3)</button>
           <button class="level-btn" data-level="6">Cấp 6 (4×4)</button>
           <button class="level-btn" data-level="7">Cấp 7 (Trộn)</button>
+          <button class="level-btn" data-level="8">Cấp 8 (5×4)</button>
+          <button class="level-btn" data-level="9">Cấp 9 (6×4)</button>
+          <button class="level-btn" data-level="10">Cấp 10 (Lượt)</button>
+          <button class="level-btn" data-level="11">Cấp 11 (Siêu tốc)</button>
         </div>
       </div>
       <div class="topic-bar" id="memory-topics">
         <button class="topic-chip active" data-topic="animals">🐾 Con vật</button>
         <button class="topic-chip" data-topic="fruits">🍎 Hoa quả</button>
         <button class="topic-chip" data-topic="vehicles">🚗 Xe cộ</button>
+        <span class="mem-meta-pill" id="mem-moves-pill" style="display:none;">🎯 Còn: 20 lượt</span>
       </div>
       <div class="memory-stage">
         <div id="memory-grid" class="memory-grid cols-2"></div>
@@ -1605,6 +1627,10 @@
           <button class="level-btn" data-level="5">Cấp 5 (AABB)</button>
           <button class="level-btn" data-level="6">Cấp 6 (ABBC)</button>
           <button class="level-btn" data-level="7">Cấp 7 (Ô giữa)</button>
+          <button class="level-btn" data-level="8">Cấp 8 (ABCD)</button>
+          <button class="level-btn" data-level="9">Cấp 9 (Đối xứng)</button>
+          <button class="level-btn" data-level="10">Cấp 10 (Dãy số)</button>
+          <button class="level-btn" data-level="11">Cấp 11 (7 toa)</button>
         </div>
       </div>
       <div class="sort-stage" id="sort-stage">
@@ -1628,6 +1654,10 @@
           <button class="level-btn" data-level="5">Cấp 5 (Cộng lớn)</button>
           <button class="level-btn" data-level="6">Cấp 6 (Phép trừ)</button>
           <button class="level-btn" data-level="7">Cấp 7 (Tìm số)</button>
+          <button class="level-btn" data-level="8">Cấp 8 (Cộng 12)</button>
+          <button class="level-btn" data-level="9">Cấp 9 (Trừ 12)</button>
+          <button class="level-btn" data-level="10">Cấp 10 (So biểu thức)</button>
+          <button class="level-btn" data-level="11">Cấp 11 (2 bước)</button>
         </div>
       </div>
       <div class="count-stage" id="count-stage"></div>
@@ -1648,6 +1678,10 @@
           <button class="level-btn" data-level="5">Cấp 5 (Môi trường)</button>
           <button class="level-btn" data-level="6">Cấp 6 (Nâng cao)</button>
           <button class="level-btn" data-level="7">Cấp 7 (5 hình)</button>
+          <button class="level-btn" data-level="8">Cấp 8 (Thiên nhiên)</button>
+          <button class="level-btn" data-level="9">Cấp 9 (Côn trùng)</button>
+          <button class="level-btn" data-level="10">Cấp 10 (6 hình)</button>
+          <button class="level-btn" data-level="11">Cấp 11 (Trùm cuối)</button>
         </div>
       </div>
       <div class="sound-stage" id="sound-stage"></div>
@@ -1764,10 +1798,10 @@
         countLevel: 1,
         soundLevel: 1,
         progress: {
-          memory: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0 },
-          sort: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0 },
-          count: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0 },
-          sound: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0 },
+          memory: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0, 11: 0 },
+          sort: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0, 11: 0 },
+          count: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0, 11: 0 },
+          sound: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0, 11: 0 },
           draw: 0
         },
         sessionStart: Date.now()
@@ -1780,10 +1814,10 @@
             const parsed = JSON.parse(raw);
             if (parsed.progress) {
               state.progress = {
-                memory: Object.assign({ 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0 }, parsed.progress.memory || {}),
-                sort: Object.assign({ 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0 }, parsed.progress.sort || {}),
-                count: Object.assign({ 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0 }, parsed.progress.count || {}),
-                sound: Object.assign({ 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0 }, parsed.progress.sound || {}),
+                memory: Object.assign({ 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0, 11: 0 }, parsed.progress.memory || {}),
+                sort: Object.assign({ 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0, 11: 0 }, parsed.progress.sort || {}),
+                count: Object.assign({ 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0, 11: 0 }, parsed.progress.count || {}),
+                sound: Object.assign({ 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0, 11: 0 }, parsed.progress.sound || {}),
                 draw: typeof parsed.progress.draw === 'number' ? parsed.progress.draw : 0
               };
             }
@@ -1805,17 +1839,17 @@
       }
 
       function updateStarUI() {
-        const sumObj = (o) => [1,2,3,4,5,6,7].reduce((s, k) => s + (o[k] || 0), 0);
+        const sumObj = (o) => [1,2,3,4,5,6,7,8,9,10,11].reduce((s, k) => s + (o[k] || 0), 0);
         const memSum = sumObj(state.progress.memory);
         const sortSum = sumObj(state.progress.sort);
         const countSum = sumObj(state.progress.count);
         const soundSum = sumObj(state.progress.sound);
         const drawStars = state.progress.draw || 0;
         document.getElementById('total-stars').textContent = memSum + sortSum + countSum + soundSum + drawStars;
-        document.getElementById('home-memory-stars').textContent = `⭐ ${memSum} / 21`;
-        document.getElementById('home-sort-stars').textContent = `⭐ ${sortSum} / 21`;
-        document.getElementById('home-count-stars').textContent = `⭐ ${countSum} / 21`;
-        document.getElementById('home-sound-stars').textContent = `⭐ ${soundSum} / 21`;
+        document.getElementById('home-memory-stars').textContent = `⭐ ${memSum} / 33`;
+        document.getElementById('home-sort-stars').textContent = `⭐ ${sortSum} / 33`;
+        document.getElementById('home-count-stars').textContent = `⭐ ${countSum} / 33`;
+        document.getElementById('home-sound-stars').textContent = `⭐ ${soundSum} / 33`;
         document.getElementById('home-draw-stars').textContent = `⭐ ${drawStars}`;
       }
 
@@ -2111,7 +2145,7 @@
         document.getElementById('win-title').textContent = title;
         document.getElementById('win-subtitle').textContent = subtitle;
         const nextBtn = document.getElementById('btn-win-next');
-        nextBtn.textContent = level < 7 ? 'Lên cấp tiếp ▶' : 'Chơi lại ↻';
+        nextBtn.textContent = level < 11 ? 'Lên cấp tiếp ▶' : 'Chơi lại ↻';
         document.getElementById('overlay-win').classList.add('show');
         const bubbleByGame = {
           memory: 'memory-prompt-text',
@@ -2163,6 +2197,7 @@
       let memTotalPairs = 2;
       let memLocked = false;
       let memPeekTimer = null;
+      let memMovesLeft = null;
 
       function shuffle(arr) {
         const a = [...arr];
@@ -2181,18 +2216,24 @@
         memLocked = false;
 
         const level = state.memLevel;
-        memTotalPairs = level === 1 ? 2 : level === 2 ? 3 : level === 3 ? 4 : level === 4 ? 5 : level === 5 ? 6 : 8;
+        memTotalPairs = level === 1 ? 2 : level === 2 ? 3 : level === 3 ? 4 : level === 4 ? 5 : level === 5 ? 6 : level === 8 ? 10 : level === 9 ? 12 : 8;
+        memMovesLeft = level === 10 ? 20 : null;
+        const movesPill = document.getElementById('mem-moves-pill');
+        if (movesPill) {
+          movesPill.style.display = memMovesLeft !== null ? 'inline-flex' : 'none';
+          if (memMovesLeft !== null) movesPill.textContent = `🎯 Còn: ${memMovesLeft} lượt`;
+        }
         let pool;
-        if (level === 7) {
+        if (level >= 7) {
           const mixed = shuffle([...MEMORY_TOPICS.animals, ...MEMORY_TOPICS.fruits, ...MEMORY_TOPICS.vehicles]);
-          pool = mixed.slice(0, 8);
+          pool = mixed.slice(0, memTotalPairs);
         } else {
           pool = MEMORY_TOPICS[state.memTopic].slice(0, memTotalPairs);
         }
         const cardsData = shuffle([...pool, ...pool].map((item, idx) => ({ ...item, uid: idx })));
 
         const grid = document.getElementById('memory-grid');
-        const colCls = level <= 4 ? (level + 1) : (level === 5 ? 6 : 8);
+        const colCls = level <= 4 ? (level + 1) : level === 5 ? 6 : level === 8 ? 10 : level === 9 ? 12 : 8;
         grid.className = `memory-grid cols-${colCls}`;
         grid.innerHTML = '';
 
@@ -2274,6 +2315,17 @@
           SFX.wrong();
           a.classList.add('mismatch');
           b.classList.add('mismatch');
+          if (memMovesLeft !== null) {
+            memMovesLeft--;
+            const mp = document.getElementById('mem-moves-pill');
+            if (mp) mp.textContent = `🎯 Còn: ${Math.max(0, memMovesLeft)} lượt`;
+            if (memMovesLeft <= 0) {
+              speak('Hết lượt rồi! Mình thử lại từ đầu nhé, bé sẽ làm tốt hơn!', 'memory-prompt-text');
+              setTimeout(() => startMemoryGame(), 1200);
+              return;
+            }
+          }
+          const delayMs = state.memLevel === 11 ? 520 : 950;
           speak('Ủa, chưa giống rồi! Mình nhớ xem bạn vừa rồi nằm ở đâu nhé!', 'memory-prompt-text');
           setTimeout(() => {
             a.classList.remove('flipped', 'mismatch');
@@ -2281,7 +2333,7 @@
             memFlipped = [];
             memLocked = false;
             scheduleHint('.mem-card:not(.matched):not(.flipped)', 'Con thử chạm lại vào ô sáng này nhé!', 'memory-prompt-text');
-          }, 950);
+          }, delayMs);
         }
       }
 
@@ -2463,11 +2515,36 @@
         { sequence: ['🐱', '?', '🐰', '🐱', '🐶', '🐰'], missingMid: true, options: [{ emoji: '🐶', name: 'Cún con', ok: true }, { emoji: '🐱', name: 'Mèo con', ok: false }, { emoji: '🐰', name: 'Thỏ', ok: false }] }
       ];
 
+      const TRAIN_ROUNDS_L8 = [
+        { sequence: ['🔴', '🔵', '🟡', '⭐', '🔴', '🔵', '🟡'], options: [{ emoji: '⭐', name: 'Ngôi sao', ok: true }, { emoji: '🔴', name: 'Tròn đỏ', ok: false }, { emoji: '🟡', name: 'Tròn vàng', ok: false }] },
+        { sequence: ['🍎', '🍌', '🍇', '🍊', '🍎', '🍌', '🍇'], options: [{ emoji: '🍊', name: 'Cam', ok: true }, { emoji: '🍎', name: 'Táo đỏ', ok: false }, { emoji: '🍇', name: 'Nho tím', ok: false }] },
+        { sequence: ['🚗', '🚌', '🚂', '✈️', '🚗', '🚌', '🚂'], options: [{ emoji: '✈️', name: 'Máy bay', ok: true }, { emoji: '🚌', name: 'Xe buýt', ok: false }, { emoji: '🚗', name: 'Ô tô', ok: false }] }
+      ];
+      const TRAIN_ROUNDS_L9 = [
+        { sequence: ['🔴', '🔵', '⭐', '🔵'], options: [{ emoji: '🔴', name: 'Tròn đỏ', ok: true }, { emoji: '🔵', name: 'Tròn xanh', ok: false }, { emoji: '⭐', name: 'Ngôi sao', ok: false }] },
+        { sequence: ['🍎', '🍌', '🍇', '🍌'], options: [{ emoji: '🍎', name: 'Táo đỏ', ok: true }, { emoji: '🍌', name: 'Chuối', ok: false }, { emoji: '🍇', name: 'Nho tím', ok: false }] },
+        { sequence: ['🐱', '🐶', '🦁', '🐶'], options: [{ emoji: '🐱', name: 'Mèo con', ok: true }, { emoji: '🦁', name: 'Sư tử', ok: false }, { emoji: '🐶', name: 'Cún con', ok: false }] }
+      ];
+      const TRAIN_ROUNDS_L10 = [
+        { sequence: ['1️⃣', '2️⃣', '3️⃣', '4️⃣'], options: [{ emoji: '5️⃣', name: 'Số 5', ok: true }, { emoji: '6️⃣', name: 'Số 6', ok: false }, { emoji: '3️⃣', name: 'Số 3', ok: false }] },
+        { sequence: ['2️⃣', '4️⃣', '6️⃣'], options: [{ emoji: '8️⃣', name: 'Số 8', ok: true }, { emoji: '7️⃣', name: 'Số 7', ok: false }, { emoji: '5️⃣', name: 'Số 5', ok: false }] },
+        { sequence: ['1️⃣', '3️⃣', '5️⃣'], options: [{ emoji: '7️⃣', name: 'Số 7', ok: true }, { emoji: '6️⃣', name: 'Số 6', ok: false }, { emoji: '4️⃣', name: 'Số 4', ok: false }] }
+      ];
+      const TRAIN_ROUNDS_L11 = [
+        { sequence: ['🟡', '🟡', '🟢', '🔴', '🟡', '?', '🟢', '🔴'], missingMid: true, options: [{ emoji: '🟡', name: 'Vàng', ok: true }, { emoji: '🟢', name: 'Xanh lá', ok: false }, { emoji: '🔴', name: 'Đỏ', ok: false }] },
+        { sequence: ['🍎', '🍓', '🍌', '🍇', '🍎', '🍓', '?', '🍇'], missingMid: true, options: [{ emoji: '🍌', name: 'Chuối', ok: true }, { emoji: '🍇', name: 'Nho', ok: false }, { emoji: '🍓', name: 'Dâu', ok: false }] },
+        { sequence: ['🚗', '🚲', '🚂', '✈️', '🚗', '?', '🚂', '✈️'], missingMid: true, options: [{ emoji: '🚲', name: 'Xe đạp', ok: true }, { emoji: '🚗', name: 'Ô tô', ok: false }, { emoji: '✈️', name: 'Máy bay', ok: false }] }
+      ];
+
       function getTrainRoundsByLevel(lv) {
         if (lv === 4) return TRAIN_ROUNDS_HARD;
         if (lv === 5) return TRAIN_ROUNDS_L5;
         if (lv === 6) return TRAIN_ROUNDS_L6;
         if (lv === 7) return TRAIN_ROUNDS_L7;
+        if (lv === 8) return TRAIN_ROUNDS_L8;
+        if (lv === 9) return TRAIN_ROUNDS_L9;
+        if (lv === 10) return TRAIN_ROUNDS_L10;
+        if (lv === 11) return TRAIN_ROUNDS_L11;
         return TRAIN_ROUNDS;
       }
 
@@ -2667,7 +2744,11 @@
         else if (level === 4) renderCountLevel4();
         else if (level === 5) renderCountLevel5();
         else if (level === 6) renderCountLevel6();
-        else renderCountLevel7();
+        else if (level === 7) renderCountLevel7();
+        else if (level === 8) renderCountLevel8();
+        else if (level === 9) renderCountLevel9();
+        else if (level === 10) renderCountLevel10();
+        else renderCountLevel11();
       }
 
       function renderCountLevel1() {
@@ -3081,6 +3162,186 @@
         speak(`${r.a} cộng mấy thì bằng ${r.total} con nhỉ?`, 'count-prompt-text');
       }
 
+      function renderCountLevel8() {
+        const rounds = [
+          { a: 5, b: 4, emoji: '🍎' },
+          { a: 6, b: 4, emoji: '🍊' },
+          { a: 7, b: 5, emoji: '🍓' }
+        ];
+        const r = rounds[countRoundIdx % rounds.length];
+        const ans = r.a + r.b;
+        const choices = shuffle([ans, ans + 1, ans - 1]);
+        const stage = document.getElementById('count-stage');
+        stage.innerHTML = `
+          <div class="train-round-pill">Cộng trong 12 • Lượt ${countRoundIdx + 1} / ${rounds.length}</div>
+          <div class="add-eq-row">
+            <div class="add-group" style="font-weight:900; font-size:44px; color:#1f4e79;">${r.a} <span style="font-size:32px;">${r.emoji}</span></div>
+            <div class="add-op">+</div>
+            <div class="add-group" style="font-weight:900; font-size:44px; color:#1f4e79;">${r.b} <span style="font-size:32px;">${r.emoji}</span></div>
+            <div class="add-op">=</div>
+            <div class="add-group" style="border-style:dashed; border-color:var(--yellow-dark); color:#b47300; font-weight:900;">?</div>
+          </div>
+          <div class="count-choices" id="c8-choices"></div>
+        `;
+        const box = document.getElementById('c8-choices');
+        choices.forEach(num => {
+          const btn = document.createElement('button');
+          btn.className = 'num-choice-btn';
+          btn.textContent = num;
+          btn.addEventListener('pointerdown', (e) => {
+            e.preventDefault(); clearHint();
+            if (num === ans) {
+              SFX.match();
+              if (countRoundIdx < rounds.length - 1) {
+                speak(`Chuẩn quá! ${r.a} cộng ${r.b} bằng ${ans}!`, 'count-prompt-text');
+                setTimeout(() => { countRoundIdx++; renderCountLevel8(); }, 950);
+              } else {
+                setTimeout(() => showWin('count', 8, 'Siêu nhân phép cộng!', 'Bé tính nhẩm phạm vi 12 quá đỉnh!'), 450);
+              }
+            } else {
+              SFX.wrong(); btn.classList.remove('wobble'); void btn.offsetWidth; btn.classList.add('wobble');
+              speak('Mình thử cộng lại thật chậm nhé!', 'count-prompt-text');
+            }
+          });
+          box.appendChild(btn);
+        });
+        speak(`${r.a} cộng ${r.b} bằng mấy con nhỉ?`, 'count-prompt-text');
+      }
+
+      function renderCountLevel9() {
+        const rounds = [
+          { a: 9, b: 3, emoji: '🍎' },
+          { a: 10, b: 4, emoji: '🧁' },
+          { a: 12, b: 5, emoji: '🍓' }
+        ];
+        const r = rounds[countRoundIdx % rounds.length];
+        const ans = r.a - r.b;
+        const choices = shuffle([ans, ans + 1, Math.max(1, ans - 1)]);
+        const stage = document.getElementById('count-stage');
+        stage.innerHTML = `
+          <div class="train-round-pill">Trừ trong 12 • Lượt ${countRoundIdx + 1} / ${rounds.length}</div>
+          <div class="add-eq-row">
+            <div class="add-group" style="font-weight:900; font-size:44px; color:#1f4e79;">${r.a} <span style="font-size:32px;">${r.emoji}</span></div>
+            <div class="add-op">−</div>
+            <div class="add-group" style="font-weight:900; font-size:44px; color:#c2416a;">${r.b} <span style="font-size:32px;">${r.emoji}</span></div>
+            <div class="add-op">=</div>
+            <div class="add-group" style="border-style:dashed; border-color:var(--yellow-dark); color:#b47300; font-weight:900;">?</div>
+          </div>
+          <div class="count-choices" id="c9-choices"></div>
+        `;
+        const box = document.getElementById('c9-choices');
+        choices.forEach(num => {
+          const btn = document.createElement('button');
+          btn.className = 'num-choice-btn';
+          btn.textContent = num;
+          btn.addEventListener('pointerdown', (e) => {
+            e.preventDefault(); clearHint();
+            if (num === ans) {
+              SFX.match();
+              if (countRoundIdx < rounds.length - 1) {
+                speak(`Giỏi lắm! ${r.a} trừ ${r.b} bằng ${ans}!`, 'count-prompt-text');
+                setTimeout(() => { countRoundIdx++; renderCountLevel9(); }, 950);
+              } else {
+                setTimeout(() => showWin('count', 9, 'Thần đồng phép trừ!', 'Bé tính trừ nhanh như chớp!'), 450);
+              }
+            } else {
+              SFX.wrong(); btn.classList.remove('wobble'); void btn.offsetWidth; btn.classList.add('wobble');
+              speak('Mình đếm lùi lại thử xem nhé!', 'count-prompt-text');
+            }
+          });
+          box.appendChild(btn);
+        });
+        speak(`${r.a} trừ ${r.b} còn lại mấy con nhỉ?`, 'count-prompt-text');
+      }
+
+      function renderCountLevel10() {
+        const rounds = [
+          { la: 2, lb: 3, ra: 4, rb: 2 },
+          { la: 5, lb: 3, ra: 4, rb: 2 },
+          { la: 3, lb: 4, ra: 6, rb: 3 }
+        ];
+        const r = rounds[countRoundIdx % rounds.length];
+        const lVal = r.la + r.lb;
+        const rVal = r.ra + r.rb;
+        const bigger = lVal > rVal ? 'left' : 'right';
+        const stage = document.getElementById('count-stage');
+        stage.innerHTML = `
+          <div class="train-round-pill">So sánh phép tính • Lượt ${countRoundIdx + 1} / ${rounds.length}</div>
+          <div class="compare-row">
+            <button class="compare-bowl" id="expr-left">
+              <div style="font-size:clamp(34px, 5vw, 52px); font-weight:900; color:#1f4e79;">${r.la} + ${r.lb}</div>
+              <div class="compare-label">Bên trái</div>
+            </button>
+            <button class="compare-bowl" id="expr-right">
+              <div style="font-size:clamp(34px, 5vw, 52px); font-weight:900; color:#c2416a;">${r.ra} + ${r.rb}</div>
+              <div class="compare-label">Bên phải</div>
+            </button>
+          </div>
+        `;
+        ['left', 'right'].forEach(side => {
+          const el = document.getElementById(`expr-${side}`);
+          el.addEventListener('pointerdown', (e) => {
+            e.preventDefault(); clearHint();
+            if (side === bigger) {
+              SFX.match();
+              el.style.borderColor = '#3da854';
+              el.style.background = '#f0fff3';
+              if (countRoundIdx < rounds.length - 1) {
+                speak('Đúng rồi! Bên đó có kết quả lớn hơn!', 'count-prompt-text');
+                setTimeout(() => { countRoundIdx++; renderCountLevel10(); }, 950);
+              } else {
+                setTimeout(() => showWin('count', 10, 'Cao thủ so sánh!', 'Bé tính nhẩm cả hai bên siêu nhanh!'), 450);
+              }
+            } else {
+              SFX.wrong(); el.classList.remove('wobble'); void el.offsetWidth; el.classList.add('wobble');
+              speak('Mình tính kết quả từng bên rồi chọn bên lớn hơn nhé!', 'count-prompt-text');
+            }
+          });
+        });
+        speak('Phép tính bên nào có kết quả lớn hơn? Chạm vào bên đó nào!', 'count-prompt-text');
+      }
+
+      function renderCountLevel11() {
+        const rounds = [
+          { text: '2 + 3 + 1', ans: 6 },
+          { text: '5 + 2 − 1', ans: 6 },
+          { text: '6 − 2 + 3', ans: 7 }
+        ];
+        const r = rounds[countRoundIdx % rounds.length];
+        const choices = shuffle([r.ans, r.ans + 1, Math.max(1, r.ans - 1), r.ans + 2]);
+        const stage = document.getElementById('count-stage');
+        stage.innerHTML = `
+          <div class="train-round-pill">Trùm cuối 2 bước • Lượt ${countRoundIdx + 1} / ${rounds.length}</div>
+          <div class="add-eq-row">
+            <div class="add-group" style="max-width:420px; font-size:clamp(34px, 5vw, 52px); font-weight:900; color:#1f4e79;">${r.text} = ?</div>
+          </div>
+          <div class="count-choices" id="c11-choices"></div>
+        `;
+        const box = document.getElementById('c11-choices');
+        choices.forEach(num => {
+          const btn = document.createElement('button');
+          btn.className = 'num-choice-btn';
+          btn.textContent = num;
+          btn.addEventListener('pointerdown', (e) => {
+            e.preventDefault(); clearHint();
+            if (num === r.ans) {
+              SFX.match();
+              if (countRoundIdx < rounds.length - 1) {
+                speak(`Tuyệt đỉnh! Kết quả là ${r.ans}!`, 'count-prompt-text');
+                setTimeout(() => { countRoundIdx++; renderCountLevel11(); }, 950);
+              } else {
+                setTimeout(() => showWin('count', 11, 'Huyền thoại Toán học nhí!', 'Con đã phá đảo cả 11 cấp độ rồi!'), 450);
+              }
+            } else {
+              SFX.wrong(); btn.classList.remove('wobble'); void btn.offsetWidth; btn.classList.add('wobble');
+              speak('Mình tính từng bước từ trái sang phải nhé!', 'count-prompt-text');
+            }
+          });
+          box.appendChild(btn);
+        });
+        speak(`Thử thách trùm cuối! ${r.text} bằng mấy con nhỉ?`, 'count-prompt-text');
+      }
+
       // ============================
       // 7C. GAME 4: NGHE TIẾNG ĐOÁN BẠN
       // ============================
@@ -3302,6 +3563,177 @@
               { id: 'heli', emoji: '🚁', label: 'Trực thăng' }
             ]
           }
+        ],
+        8: [
+          {
+            prompt: 'Vật gì mọc trên trời sau cơn mưa, có bảy sắc rất đẹp?',
+            soundKey: 'pop',
+            answerId: 'rainbow',
+            choices: [
+              { id: 'rainbow', emoji: '🌈', label: 'Cầu vồng' },
+              { id: 'sun', emoji: '☀️', label: 'Mặt trời' },
+              { id: 'moon', emoji: '🌙', label: 'Mặt trăng' },
+              { id: 'star', emoji: '⭐', label: 'Ngôi sao' },
+              { id: 'cloud', emoji: '☁️', label: 'Đám mây' }
+            ]
+          },
+          {
+            prompt: 'Cái gì tỏa sáng vào ban đêm giúp bầu trời không tối đen?',
+            soundKey: 'pop',
+            answerId: 'moon',
+            choices: [
+              { id: 'moon', emoji: '🌙', label: 'Mặt trăng' },
+              { id: 'sun', emoji: '☀️', label: 'Mặt trời' },
+              { id: 'cloud', emoji: '☁️', label: 'Đám mây' },
+              { id: 'rain', emoji: '🌧️', label: 'Cơn mưa' },
+              { id: 'flower', emoji: '🌸', label: 'Bông hoa' }
+            ]
+          },
+          {
+            prompt: 'Ban ngày cái gì sáng chói và tỏa nắng ấm áp xuống sân trường?',
+            soundKey: 'pop',
+            answerId: 'sun',
+            choices: [
+              { id: 'sun', emoji: '☀️', label: 'Mặt trời' },
+              { id: 'moon', emoji: '🌙', label: 'Mặt trăng' },
+              { id: 'star', emoji: '⭐', label: 'Ngôi sao' },
+              { id: 'rainbow', emoji: '🌈', label: 'Cầu vồng' },
+              { id: 'leaf', emoji: '🍃', label: 'Chiếc lá' }
+            ]
+          }
+        ],
+        9: [
+          {
+            prompt: 'Bạn nhỏ nào bay rập rờn trên vườn hoa và có đôi cánh sặc sỡ?',
+            soundKey: 'pop',
+            answerId: 'butterfly',
+            choices: [
+              { id: 'butterfly', emoji: '🦋', label: 'Con bướm' },
+              { id: 'bee', emoji: '🐝', label: 'Con ong' },
+              { id: 'snail', emoji: '🐌', label: 'Ốc sên' },
+              { id: 'frog', emoji: '🐸', label: 'Ếch xanh' },
+              { id: 'turtle', emoji: '🐢', label: 'Bạn rùa' }
+            ]
+          },
+          {
+            prompt: 'Bạn nào chăm chỉ đi tìm phấn hoa để làm mật ngọt?',
+            soundKey: 'pop',
+            answerId: 'bee',
+            choices: [
+              { id: 'bee', emoji: '🐝', label: 'Con ong' },
+              { id: 'butterfly', emoji: '🦋', label: 'Con bướm' },
+              { id: 'ant', emoji: '🐜', label: 'Con kiến' },
+              { id: 'ladybug', emoji: '🐞', label: 'Bọ rùa' },
+              { id: 'snail', emoji: '🐌', label: 'Ốc sên' }
+            ]
+          },
+          {
+            prompt: 'Bạn nào mang chiếc nhà xoắn ốc trên lưng và bò rất chậm?',
+            soundKey: 'pop',
+            answerId: 'snail',
+            choices: [
+              { id: 'snail', emoji: '🐌', label: 'Ốc sên' },
+              { id: 'turtle', emoji: '🐢', label: 'Bạn rùa' },
+              { id: 'frog', emoji: '🐸', label: 'Ếch xanh' },
+              { id: 'ant', emoji: '🐜', label: 'Con kiến' },
+              { id: 'bee', emoji: '🐝', label: 'Con ong' }
+            ]
+          }
+        ],
+        10: [
+          {
+            prompt: 'Quả gì nhỏ màu đỏ tươi, có nhiều hạt li ti bên ngoài?',
+            soundKey: 'pop',
+            answerId: 'strawberry',
+            choices: [
+              { id: 'apple', emoji: '🍎', label: 'Táo đỏ' },
+              { id: 'strawberry', emoji: '🍓', label: 'Dâu tây' },
+              { id: 'cherry', emoji: '🍒', label: 'Anh đào' },
+              { id: 'watermelon', emoji: '🍉', label: 'Dưa hấu' },
+              { id: 'grape', emoji: '🍇', label: 'Nho tím' },
+              { id: 'orange', emoji: '🍊', label: 'Quả cam' }
+            ]
+          },
+          {
+            prompt: 'Phương tiện gì không cần xăng, bé tự đạp hai chân để xe chạy?',
+            soundKey: 'bell',
+            answerId: 'bike',
+            choices: [
+              { id: 'car', emoji: '🚗', label: 'Ô tô' },
+              { id: 'bus', emoji: '🚌', label: 'Xe buýt' },
+              { id: 'bike', emoji: '🚲', label: 'Xe đạp' },
+              { id: 'train', emoji: '🚂', label: 'Tàu hỏa' },
+              { id: 'boat', emoji: '🚤', label: 'Ca nô' },
+              { id: 'heli', emoji: '🚁', label: 'Trực thăng' }
+            ]
+          },
+          {
+            prompt: 'Bạn nào có chiếc mai cứng trên lưng và thích bò chậm ở bờ hồ?',
+            soundKey: 'pop',
+            answerId: 'turtle',
+            choices: [
+              { id: 'turtle', emoji: '🐢', label: 'Bạn rùa' },
+              { id: 'snail', emoji: '🐌', label: 'Ốc sên' },
+              { id: 'frog', emoji: '🐸', label: 'Ếch xanh' },
+              { id: 'duck', emoji: '🦆', label: 'Vịt vàng' },
+              { id: 'rabbit', emoji: '🐰', label: 'Thỏ trắng' },
+              { id: 'cat', emoji: '🐱', label: 'Mèo con' }
+            ]
+          }
+        ],
+        11: [
+          {
+            prompt: 'Trùm cuối câu 1! Con gì có chiếc cổ dài nhất không ai cao bằng?',
+            soundKey: 'pop',
+            answerId: 'giraffe',
+            choices: [
+              { id: 'giraffe', emoji: '🦒', label: 'Hươu cao cổ' },
+              { id: 'elephant', emoji: '🐘', label: 'Bạn Voi' },
+              { id: 'lion', emoji: '🦁', label: 'Sư tử' },
+              { id: 'monkey', emoji: '🐵', label: 'Khỉ con' },
+              { id: 'rabbit', emoji: '🐰', label: 'Thỏ trắng' },
+              { id: 'dog', emoji: '🐶', label: 'Cún con' }
+            ]
+          },
+          {
+            prompt: 'Trùm cuối câu 2! Vật gì phóng vút vào vũ trụ xa thật xa lên tận mặt trăng?',
+            soundKey: 'horn',
+            answerId: 'rocket',
+            choices: [
+              { id: 'plane', emoji: '✈️', label: 'Máy bay' },
+              { id: 'heli', emoji: '🚁', label: 'Trực thăng' },
+              { id: 'rocket', emoji: '🚀', label: 'Tên lửa' },
+              { id: 'train', emoji: '🚂', label: 'Tàu hỏa' },
+              { id: 'boat', emoji: '🚤', label: 'Ca nô' },
+              { id: 'car', emoji: '🚗', label: 'Ô tô' }
+            ]
+          },
+          {
+            prompt: 'Trùm cuối câu 3! Bạn chim nào sống ở vùng băng tuyết lạnh và đi lạch bạch rất đáng yêu?',
+            soundKey: 'quack',
+            answerId: 'penguin',
+            choices: [
+              { id: 'duck', emoji: '🦆', label: 'Vịt vàng' },
+              { id: 'penguin', emoji: '🐧', label: 'Chim cánh cụt' },
+              { id: 'frog', emoji: '🐸', label: 'Ếch xanh' },
+              { id: 'turtle', emoji: '🐢', label: 'Bạn rùa' },
+              { id: 'cat', emoji: '🐱', label: 'Mèo con' },
+              { id: 'rabbit', emoji: '🐰', label: 'Thỏ trắng' }
+            ]
+          },
+          {
+            prompt: 'Trùm cuối câu 4! Quả gì từng chùm tròn màu tím mọng nước?',
+            soundKey: 'pop',
+            answerId: 'grape',
+            choices: [
+              { id: 'apple', emoji: '🍎', label: 'Táo đỏ' },
+              { id: 'banana', emoji: '🍌', label: 'Chuối' },
+              { id: 'orange', emoji: '🍊', label: 'Quả cam' },
+              { id: 'grape', emoji: '🍇', label: 'Nho tím' },
+              { id: 'pineapple', emoji: '🍍', label: 'Quả dứa' },
+              { id: 'strawberry', emoji: '🍓', label: 'Dâu tây' }
+            ]
+          }
         ]
       };
 
@@ -3492,6 +3924,40 @@
         {
           name: '🏠 Ngôi nhà',
           points: dSamplePolyline([[0.25, 0.48], [0.5, 0.22], [0.75, 0.48], [0.75, 0.8], [0.25, 0.8], [0.25, 0.48]], 12)
+        },
+        {
+          name: '💎 Hình thoi',
+          points: dSamplePolyline([[0.5, 0.16], [0.78, 0.5], [0.5, 0.84], [0.22, 0.5], [0.5, 0.16]], 12)
+        },
+        {
+          name: '🌙 Mặt trăng',
+          points: (() => {
+            const pts = [];
+            for (let i = 0; i <= 30; i++) {
+              const ang = Math.PI * 0.25 + (Math.PI * 1.5 * i) / 30;
+              pts.push([0.52 + Math.cos(ang) * 0.28, 0.5 + Math.sin(ang) * 0.28]);
+            }
+            return pts;
+          })()
+        },
+        {
+          name: '3️⃣ Số 3',
+          points: (() => {
+            const top = [], bot = [];
+            for (let i = 0; i <= 18; i++) {
+              const a = -Math.PI * 0.85 + (Math.PI * 1.35 * i) / 18;
+              top.push([0.48 + Math.cos(a) * 0.18, 0.34 + Math.sin(a) * 0.14]);
+            }
+            for (let i = 0; i <= 18; i++) {
+              const a = -Math.PI * 0.5 + (Math.PI * 1.35 * i) / 18;
+              bot.push([0.48 + Math.cos(a) * 0.20, 0.64 + Math.sin(a) * 0.17]);
+            }
+            return [...top, ...bot];
+          })()
+        },
+        {
+          name: '🔤 Chữ M',
+          points: dSamplePolyline([[0.22, 0.82], [0.22, 0.22], [0.5, 0.56], [0.78, 0.22], [0.78, 0.82]], 11)
         }
       ];
 
@@ -4048,10 +4514,10 @@
       });
       document.getElementById('btn-reset-progress').addEventListener('click', () => {
         state.progress = {
-          memory: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0 },
-          sort: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0 },
-          count: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0 },
-          sound: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0 },
+          memory: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0, 11: 0 },
+          sort: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0, 11: 0 },
+          count: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0, 11: 0 },
+          sound: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0, 11: 0 },
           draw: 0
         };
         saveProgress();
@@ -4127,20 +4593,20 @@
         document.getElementById('overlay-win').classList.remove('show');
         if (!lastWinContext) return;
         if (lastWinContext.gameKey === 'memory') {
-          state.memLevel = lastWinContext.level < 7 ? lastWinContext.level + 1 : 1;
+          state.memLevel = lastWinContext.level < 11 ? lastWinContext.level + 1 : 1;
           startMemoryGame();
         } else if (lastWinContext.gameKey === 'sort') {
-          state.sortLevel = lastWinContext.level < 7 ? lastWinContext.level + 1 : 1;
+          state.sortLevel = lastWinContext.level < 11 ? lastWinContext.level + 1 : 1;
           startSortGame();
         } else if (lastWinContext.gameKey === 'count') {
-          state.countLevel = lastWinContext.level < 7 ? lastWinContext.level + 1 : 1;
+          state.countLevel = lastWinContext.level < 11 ? lastWinContext.level + 1 : 1;
           startCountGame();
         } else if (lastWinContext.gameKey === 'draw') {
           drawState.traceIdx = (drawState.traceIdx + 1) % DRAW_SHAPES.length;
           dRenderSubbar();
           dDrawGuide();
         } else {
-          state.soundLevel = lastWinContext.level < 7 ? lastWinContext.level + 1 : 1;
+          state.soundLevel = lastWinContext.level < 11 ? lastWinContext.level + 1 : 1;
           startSoundGame();
         }
       });
